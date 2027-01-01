@@ -36,5 +36,59 @@ pipeline
 		}
 
 	}
+	
+	post 
+	{
+
+        	success 
+		{
+            		echo 'Build completed successfully!'
+
+            		emailext(
+                	subject: "SUCCESS: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                	body: """
+                	Hello,
+
+                	Your Jenkins build completed successfully.
+
+                	Job: ${env.JOB_NAME}
+               		Build Number: ${env.BUILD_NUMBER}
+                	Build URL: ${env.BUILD_URL}
+
+                	Status: SUCCESS
+
+                	Regards,
+                	Jenkins
+                	""",
+                	to: 'karthick61201@gmail.com'
+            		)
+		}
+
+		failure 
+		{
+        		echo 'Build failed!'
+
+            		emailext(
+                	subject: "FAILURE: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                	body: """
+                	Hello,
+
+                	Your Jenkins build has failed.
+
+                	Job: ${env.JOB_NAME}
+                	Build Number: ${env.BUILD_NUMBER}
+                	Build URL: ${env.BUILD_URL}
+
+                	Status: FAILURE
+
+                	Please check the Jenkins Console Output.
+
+                	Regards,
+                	Jenkins
+                	""",
+                	to: 'your-email@example.com'
+           	 	)
+		}
+	}
 }
 				

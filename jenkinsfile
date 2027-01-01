@@ -1,5 +1,7 @@
 pipeline
 {
+	agent any
+
 	tools
 	{
 		'Maven-3.9.12'
@@ -11,7 +13,7 @@ pipeline
 		{
 			steps
 			{
-				echo 'Pulled out the Github code from Repository.'
+				echo 'Pulled out the code from Github Repository.'
 				checkout scm
 			}
 		}
@@ -24,7 +26,7 @@ pipeline
 			}
 		}
 		
-		stage('Artifacts')
+		stage('Archive Artifact')
 		{	
 
 			steps
